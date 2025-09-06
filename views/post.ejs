@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= post.title %></title>
+  <style>
+    body { font-family: Arial; background:#f5f5f5; margin:0; padding:0; }
+    header { background:#333; color:white; padding:15px; text-align:center; }
+    header a { color:white; margin:0 10px; text-decoration:none; font-weight:bold; }
+    header a:hover { text-decoration:underline; }
+    .container { max-width:700px; margin:20px auto; background:white; padding:20px; border-radius:8px; }
+    input, button { display:block; width:100%; margin:10px 0; padding:10px; border-radius:5px; border:1px solid #ccc; }
+    button { background:#333; color:white; border:none; cursor:pointer; }
+    button:hover { background:#555; }
+    img { max-width:100%; height:auto; margin-top:10px; border-radius:5px; display:block; }
+    .comment { border-top:1px solid #ddd; padding-top:5px; margin-top:5px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <a href="/">Home</a>
+  <% if(userId){ %>
+    <a href="/posts/new">New Post</a>
+    <a href="/logout">Logout</a>
+  <% } else { %>
+    <a href="/login">Login</a>
+    <a href="/register">Register</a>
+  <% } %>
+</header>
+
+<div class="container">
+  <h2><%= post.title %></h2>
+  <p>By <%= post.author.username %></p>
+  <% if(post.image){ %>
+    <img src="/uploads/<%= post.image %>" />
+  <% } %>
+  <p><%= post.content %></p>
+
+  <h3>Comments</h3>
+  <% comments.forEach(c => { %>
+    <div class="comment"><b><%= c.author.username %>:</b> <%= c.text %></div>
+  <% }) %>
+
+  <% if(userId){ %>
+    <form method="post" action="/comments/<%= post._id %>">
+      <input name="text" placeholder="Add comment" required />
+      <button type="submit">Comment</button>
+    </form>
+  <% } %>
+</div>
+
+</body>
+</html>
